@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}
+  Sign In
+{% endblock %}
+{% block content %}
+<div class="container-sm mt-5">
+    <div class="row justify-content-center">  
+        <div class="col-md-4" style="max-width: 400px;">
+            <!--<img src="{{ url_for('static', filename='images/channel-10.jpeg') }}" class="d-block mx-auto mb-2" width="70" height="70">-->
+            <h3 class="mb-3 text-center ">Login Your Account</h3>
+            <form action="{{url_for('login_page')}}" method="POST">
+                
+            {{form.hidden_tag()}}          
+
+            {{form.email_address.label()}}
+            {{form.email_address(class='form-control mb-1',placeholder='Email')}}
+
+            {{form.password.label()}}
+            {{form.password(class='form-control mb-4',placeholder='Password')}}
+
+            {{form.submit(class='btn btn-primary w-100 mb-3')}}
+
+            <p class="text-center">Don't have account create <a href="{{url_for('register_page')}}">here</a>?</p>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

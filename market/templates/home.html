@@ -1,0 +1,24 @@
+{% extends 'base.html'%}
+{% block title %}
+  Home Page
+{% endblock %}
+{% block content %}
+  <div class="container mt-4">
+    <h1>Welcome {{ current_user.username }}</h1>
+
+    <div class="card p-3 mt-3 text-white"
+     style="background-color: #252a34;
+            border: 1px solid #3a3f4b;">
+        <h4>Budget</h4>
+         <h2>${{ money }}</h2>
+        
+    </div>
+
+    <div class="card p-3 mt-3 text-white"
+     style="background-color: #252a34;
+            border: 1px solid #3a3f4b;">
+        <h4>Owned Items</h4>
+        <h2>{{ current_user.items|length }}</h2>
+    </div>
+</div>
+{% endblock %}
